@@ -13,6 +13,8 @@ public interface RefreshTokenRepository
 
     Optional<RefreshToken> findByTokenHash(String tokenHash);
 
+    Optional<RefreshToken> findByTokenHashAndRevokedAtIsNull(String tokenHash);
+
     List<RefreshToken> findAllByUserId(UUID userId);
 
     void deleteAllByUserId(UUID userId);
