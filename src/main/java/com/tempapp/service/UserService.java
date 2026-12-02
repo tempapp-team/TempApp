@@ -1,3 +1,4 @@
+
 package com.tempapp.service;
 
 import com.tempapp.dto.UserCreateRequest;
@@ -9,6 +10,8 @@ import com.tempapp.exception.EmailAlreadyExistsException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.util.UUID;
 
 @Service
 public class UserService {
@@ -54,14 +57,33 @@ public class UserService {
         // Сохраняем пользователя
         User savedUser = userRepository.saveAndFlush(user);
 
-        // Формируем ответ
+        return mapToResponse(savedUser);
+    }
+
+
+    // Получаем профиль текущего пользователя по email
+    @Transactional(readOnly = true)
+    public UserResponse getUserByEmail(String email) {
+
+        User user = userRepository.findByEmail(email)
+                .orElseThrow(() ->
+                        new IllegalStateException("Пользователь не найден")
+                );
+
+        return mapToResponse(user);
+    }
+
+
+    // Преобразуем Entity в DTO
+    private UserResponse mapToResponse(User user) {
+
         UserResponse response = new UserResponse();
 
-        response.setId(savedUser.getId());
-        response.setEmail(savedUser.getEmail());
-        response.setDisplayName(savedUser.getDisplayName());
-        response.setTimezone(savedUser.getTimezone());
-        response.setCreatedAt(savedUser.getCreatedAt());
+        response.setId(user.getId());
+        response.setEmail(user.getEmail());
+        response.setDisplayName(user.getDisplayName());
+        response.setTimezone(user.getTimezone());
+        response.setCreatedAt(user.getCreatedAt());
 
         return response;
     }
