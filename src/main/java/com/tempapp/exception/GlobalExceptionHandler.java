@@ -1,3 +1,4 @@
+
 package com.tempapp.exception;
 
 import org.springframework.http.HttpStatus;
@@ -47,7 +48,6 @@ public class GlobalExceptionHandler {
                 .body(response);
     }
 
-
     // Ошибка: неправильный email или пароль
     @ExceptionHandler(InvalidCredentialsException.class)
     public ResponseEntity<Map<String, String>> handleInvalidCredentials(
@@ -58,6 +58,19 @@ public class GlobalExceptionHandler {
 
         return ResponseEntity
                 .status(HttpStatus.UNAUTHORIZED)
+                .body(response);
+    }
+
+    // Ошибка: запрашиваемый ресурс не найден
+    @ExceptionHandler(ResourceNotFoundException.class)
+    public ResponseEntity<Map<String, String>> handleResourceNotFound(
+            ResourceNotFoundException exception
+    ) {
+        Map<String, String> response = new LinkedHashMap<>();
+        response.put("message", exception.getMessage());
+
+        return ResponseEntity
+                .status(HttpStatus.NOT_FOUND)
                 .body(response);
     }
 }
