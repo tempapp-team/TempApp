@@ -7,6 +7,9 @@ import com.tempapp.dto.TaskUpdateRequest;
 import com.tempapp.entity.User;
 import com.tempapp.repository.UserRepository;
 import com.tempapp.service.TaskService;
+import com.tempapp.enums.TaskPriority;
+import com.tempapp.enums.TaskStatus;
+import org.springframework.web.bind.annotation.RequestParam;
 
 import jakarta.validation.Valid;
 
@@ -52,12 +55,26 @@ public class TaskController {
         return taskService.createTask(userId, request);
     }
 
+
     @GetMapping
-    public List<TaskResponse> getAllTasks(Authentication authentication) {
+    public List<TaskResponse> getAllTasks(
+            @RequestParam(required = false) TaskStatus status,
+            @RequestParam(required = false) TaskPriority priority,
+            @RequestParam(required = false, defaultValue = "createdAt") String sortBy,
+            @RequestParam(required = false, defaultValue = "asc") String direction,
+            Authentication authentication
+    ) {
         UUID userId = getCurrentUserId(authentication);
 
-        return taskService.getAllTasks(userId);
+        return taskService.getFilteredTasks(
+                userId,
+                status,
+                priority,
+                sortBy,
+                direction
+        );
     }
+
 
     @GetMapping("/{taskId}")
     public TaskResponse getTask(
@@ -67,6 +84,16 @@ public class TaskController {
         UUID userId = getCurrentUserId(authentication);
 
         return taskService.getTask(userId, taskId);
+    }
+
+    @GetMapping("/{taskId}/subtasks")
+    public List<TaskResponse> getSubtasks(
+            @PathVariable UUID taskId,
+            Authentication authentication
+    ) {
+        UUID userId = getCurrentUserId(authentication);
+
+        return taskService.getSubtasks(userId, taskId);
     }
 
     @PutMapping("/{taskId}")
