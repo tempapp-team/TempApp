@@ -2,6 +2,7 @@
 package com.tempapp.repository;
 
 import com.tempapp.entity.Task;
+import com.tempapp.enums.TaskPriority;
 import com.tempapp.enums.TaskStatus;
 
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -19,6 +20,17 @@ public interface TaskRepository extends JpaRepository<Task, UUID> {
     List<Task> findAllByUserIdAndStatus(
             UUID userId,
             TaskStatus status
+    );
+
+    List<Task> findAllByUserIdAndPriority(
+            UUID userId,
+            TaskPriority priority
+    );
+
+    List<Task> findAllByUserIdAndStatusAndPriority(
+            UUID userId,
+            TaskStatus status,
+            TaskPriority priority
     );
 
     List<Task> findAllByParentTaskId(UUID parentTaskId);

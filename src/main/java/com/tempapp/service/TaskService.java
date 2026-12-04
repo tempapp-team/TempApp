@@ -87,6 +87,68 @@ public class TaskService {
                 .toList();
     }
 
+
+    @Transactional(readOnly = true)
+    public List<TaskResponse> getFilteredTasks(
+            UUID userId,
+            TaskStatus status,
+            TaskPriority priority,
+            String sortBy,
+            String direction
+    ) {
+        List<Task> tasks;
+
+        if (status != null && priority != null) {
+            tasks = taskRepository.findAllByUserIdAndStatusAndPriority(
+                    userId, status, priority
+            );
+        } else if (status != null) {
+            tasks = taskRepository.findAllByUserIdAndStatus(userId, status);
+        } else if (priority != null) {
+            tasks = taskRepository.findAllByUserIdAndPriority(userId, priority);
+        } else {
+            tasks = taskRepository.findAllByUserId(userId);
+        }
+
+        java.util.Comparator<Task> comparator;
+
+        switch (sortBy == null ? "createdAt" : sortBy) {
+            case "dueAt" ->
+                    comparator = java.util.Comparator.comparing(
+                            Task::getDueAt,
+                            java.util.Comparator.nullsLast(
+                                    java.util.Comparator.naturalOrder()
+                            )
+                    );
+            case "priority" ->
+                    comparator = java.util.Comparator.comparing(
+                            Task::getPriority
+                    );
+            case "createdAt" ->
+                    comparator = java.util.Comparator.comparing(
+                            Task::getCreatedAt
+                    );
+            default ->
+                    throw new IllegalArgumentException(
+                            "Недопустимое поле сортировки: " + sortBy
+                    );
+        }
+
+        if ("desc".equalsIgnoreCase(direction)) {
+            comparator = comparator.reversed();
+        } else if (direction != null && !"asc".equalsIgnoreCase(direction)) {
+            throw new IllegalArgumentException(
+                    "Направление сортировки должно быть asc или desc"
+            );
+        }
+
+        return tasks.stream()
+                .sorted(comparator)
+                .map(this::mapToResponse)
+                .toList();
+    }
+
+
     @Transactional(readOnly = true)
     public TaskResponse getTask(UUID userId, UUID taskId) {
 
@@ -96,6 +158,22 @@ public class TaskService {
                 );
 
         return mapToResponse(task);
+    }
+
+    @Transactional(readOnly = true)
+    public List<TaskResponse> getSubtasks(UUID userId, UUID parentTaskId) {
+
+        // Проверяем, что родительская задача принадлежит текущему пользователю
+        taskRepository.findByIdAndUserId(parentTaskId, userId)
+                .orElseThrow(() ->
+                        new ResourceNotFoundException("Задача не найдена")
+                );
+
+        // Получаем все подзадачи этой задачи
+        return taskRepository.findAllByParentTaskId(parentTaskId)
+                .stream()
+                .map(this::mapToResponse)
+                .toList();
     }
 
     private TaskResponse mapToResponse(Task task) {
