@@ -15,6 +15,11 @@ public interface ChecklistItemRepository
 
     List<ChecklistItem> findAllByChecklist_IdOrderByPositionAsc(UUID checklistId);
 
+    List<ChecklistItem> findAllByUserIdAndChecklist_IdOrderByPositionAsc(
+            UUID userId,
+            UUID checklistId
+    );
+
     Optional<ChecklistItem> findByIdAndUserId(UUID id, UUID userId);
 
     void deleteAllByUserId(UUID userId);

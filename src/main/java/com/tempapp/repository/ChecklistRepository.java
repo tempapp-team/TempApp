@@ -15,6 +15,8 @@ public interface ChecklistRepository
 
     List<Checklist> findAllByTask_Id(UUID taskId);
 
+    List<Checklist> findAllByUserIdAndTask_Id(UUID userId, UUID taskId);
+
     Optional<Checklist> findByIdAndUserId(UUID id, UUID userId);
 
     void deleteAllByUserId(UUID userId);
