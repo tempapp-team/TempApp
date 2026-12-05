@@ -22,13 +22,16 @@ public class EventService {
 
     private final EventRepository eventRepository;
     private final UserRepository userRepository;
+    private final NotificationService notificationService;
 
     public EventService(
             EventRepository eventRepository,
-            UserRepository userRepository
+            UserRepository userRepository,
+            NotificationService notificationService
     ) {
         this.eventRepository = eventRepository;
         this.userRepository = userRepository;
+        this.notificationService = notificationService;
     }
 
     @Transactional
@@ -53,7 +56,11 @@ public class EventService {
         event.setEndAt(request.getEndAt());
         event.setRecurrenceRule(request.getRecurrenceRule());
 
-        return mapToResponse(eventRepository.save(event));
+        Event savedEvent = eventRepository.save(event);
+
+        notificationService.createEventNotification(savedEvent);
+
+        return mapToResponse(savedEvent);
     }
 
     @Transactional(readOnly = true)
@@ -89,6 +96,7 @@ public class EventService {
                 .toList();
     }
 
+
     @Transactional
     public EventResponse updateEvent(
             UUID userId,
@@ -99,6 +107,9 @@ public class EventService {
 
         Event event = findEvent(userId, eventId);
 
+        OffsetDateTime oldStartAt = event.getStartAt();
+        OffsetDateTime oldEndAt = event.getEndAt();
+
         event.setTitle(request.getTitle());
         event.setDescription(request.getDescription());
         event.setLocation(request.getLocation());
@@ -107,8 +118,21 @@ public class EventService {
         event.setEndAt(request.getEndAt());
         event.setRecurrenceRule(request.getRecurrenceRule());
 
-        return mapToResponse(eventRepository.save(event));
+        Event updatedEvent = eventRepository.save(event);
+
+        boolean scheduleChanged =
+                !oldStartAt.equals(updatedEvent.getStartAt())
+                        || !oldEndAt.equals(updatedEvent.getEndAt());
+
+        if (scheduleChanged) {
+            notificationService.createEventRescheduledNotification(
+                    updatedEvent
+            );
+        }
+
+        return mapToResponse(updatedEvent);
     }
+
 
     @Transactional
     public void deleteEvent(UUID userId, UUID eventId) {

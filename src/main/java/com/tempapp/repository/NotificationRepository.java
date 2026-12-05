@@ -29,5 +29,31 @@ public interface NotificationRepository
 
     List<Notification> findAllByUserIdOrderByScheduledAtDesc(UUID userId);
 
+    List<Notification> findAllByUserIdAndTypeAndStatus(
+            UUID userId,
+            String type,
+            NotificationStatus status
+    );
+
     void deleteAllByUserId(UUID userId);
+
+    boolean existsByTaskIdAndTypeAndScheduledAt(
+            UUID taskId,
+            String type,
+            OffsetDateTime scheduledAt
+    );
+
+    Optional<Notification> findByUserIdAndTypeAndStatusAndScheduledAt(
+            UUID userId,
+            String type,
+            NotificationStatus status,
+            OffsetDateTime scheduledAt
+    );
+
+    long countByUserIdAndStatusAndSentAtGreaterThanEqualAndSentAtLessThan(
+            UUID userId,
+            NotificationStatus status,
+            OffsetDateTime start,
+            OffsetDateTime end
+    );
 }

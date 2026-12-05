@@ -11,6 +11,8 @@ import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
+import java.time.OffsetDateTime;
+
 public interface TaskRepository extends JpaRepository<Task, UUID> {
 
     List<Task> findAllByUserId(UUID userId);
@@ -36,4 +38,10 @@ public interface TaskRepository extends JpaRepository<Task, UUID> {
     List<Task> findAllByParentTaskId(UUID parentTaskId);
 
     List<Task> findAllByUserIdAndParentTaskIsNull(UUID userId);
+
+    List<Task> findAllByStatusInAndDueAtBetween(
+            List<TaskStatus> statuses,
+            OffsetDateTime start,
+            OffsetDateTime end
+    );
 }
