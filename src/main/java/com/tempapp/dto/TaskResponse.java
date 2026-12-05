@@ -22,6 +22,7 @@ public class TaskResponse {
     private OffsetDateTime completedAt;
     private OffsetDateTime createdAt;
     private OffsetDateTime updatedAt;
+    private UUID recurrenceGroupId;
 
     public UUID getId() {
         return id;
@@ -133,5 +134,13 @@ public class TaskResponse {
 
     public void setUpdatedAt(OffsetDateTime updatedAt) {
         this.updatedAt = updatedAt;
+    }
+
+    public UUID getRecurrenceGroupId() {
+        return recurrenceGroupId;
+    }
+
+    public void setRecurrenceGroupId(UUID recurrenceGroupId) {
+        this.recurrenceGroupId = recurrenceGroupId;
     }
 }
