@@ -22,13 +22,16 @@ public class TaskService {
 
     private final TaskRepository taskRepository;
     private final UserRepository userRepository;
+    private final NotificationService notificationService;
 
     public TaskService(
             TaskRepository taskRepository,
-            UserRepository userRepository
+            UserRepository userRepository,
+            NotificationService notificationService
     ) {
         this.taskRepository = taskRepository;
         this.userRepository = userRepository;
+        this.notificationService = notificationService;
     }
 
     @Transactional
@@ -74,6 +77,9 @@ public class TaskService {
         }
 
         Task savedTask = taskRepository.save(task);
+
+        // Создаём уведомление о новой задаче.
+        notificationService.createNewTaskNotification(savedTask);
 
         return mapToResponse(savedTask);
     }
@@ -217,6 +223,10 @@ public class TaskService {
                         new ResourceNotFoundException("Задача не найдена")
                 );
 
+        // Запоминаем прежние значения до обновления.
+        java.time.OffsetDateTime oldDueAt = task.getDueAt();
+        TaskStatus oldStatus = task.getStatus();
+
         task.setTitle(request.getTitle());
         task.setDescription(request.getDescription());
         task.setPriority(request.getPriority() != null
@@ -244,8 +254,20 @@ public class TaskService {
 
         Task updatedTask = taskRepository.save(task);
 
+        // Уведомление создаётся только при переходе в COMPLETED.
+        if (oldStatus != TaskStatus.COMPLETED
+                && updatedTask.getStatus() == TaskStatus.COMPLETED) {
+            notificationService.createTaskCompletedNotification(updatedTask);
+        }
+
+        // Уведомление создаётся только при фактическом изменении срока.
+        if (!java.util.Objects.equals(oldDueAt, updatedTask.getDueAt())) {
+            notificationService.createTaskRescheduledNotification(updatedTask);
+        }
+
         return mapToResponse(updatedTask);
     }
+
 
     public void deleteTask(UUID userId, UUID taskId) {
         Task task = taskRepository.findByIdAndUserId(taskId, userId)

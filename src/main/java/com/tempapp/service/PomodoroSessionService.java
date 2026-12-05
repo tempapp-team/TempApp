@@ -25,15 +25,18 @@ public class PomodoroSessionService {
     private final PomodoroSessionRepository pomodoroSessionRepository;
     private final TaskRepository taskRepository;
     private final UserRepository userRepository;
+    private final NotificationService notificationService;
 
     public PomodoroSessionService(
             PomodoroSessionRepository pomodoroSessionRepository,
             TaskRepository taskRepository,
-            UserRepository userRepository
+            UserRepository userRepository,
+            NotificationService notificationService
     ) {
         this.pomodoroSessionRepository = pomodoroSessionRepository;
         this.taskRepository = taskRepository;
         this.userRepository = userRepository;
+        this.notificationService = notificationService;
     }
 
     @Transactional
@@ -75,7 +78,12 @@ public class PomodoroSessionService {
         session.setPlannedBreakSeconds(request.getPlannedBreakSeconds());
         session.setSavePartialResult(request.isSavePartialResult());
 
-        return mapToResponse(pomodoroSessionRepository.save(session));
+        PomodoroSession savedSession =
+                pomodoroSessionRepository.save(session);
+
+        notificationService.createRestReminder(savedSession);
+
+        return mapToResponse(savedSession);
     }
 
     @Transactional(readOnly = true)
@@ -133,6 +141,7 @@ public class PomodoroSessionService {
 
         session.setStatus(PomodoroStatus.PAUSED);
         session.setPausedAt(OffsetDateTime.now());
+        notificationService.cancelRestReminder(session);
 
         return mapToResponse(pomodoroSessionRepository.save(session));
     }
@@ -149,8 +158,14 @@ public class PomodoroSessionService {
 
         session.setStatus(PomodoroStatus.RUNNING);
         session.setPausedAt(null);
+        session.setStartedAt(OffsetDateTime.now());
 
-        return mapToResponse(pomodoroSessionRepository.save(session));
+        PomodoroSession savedSession =
+                pomodoroSessionRepository.save(session);
+
+        notificationService.createRestReminder(savedSession);
+
+        return mapToResponse(savedSession);
     }
 
     @Transactional
@@ -170,6 +185,7 @@ public class PomodoroSessionService {
         session.setStatus(PomodoroStatus.COMPLETED);
         session.setEndedAt(OffsetDateTime.now());
         session.setPausedAt(null);
+        notificationService.cancelRestReminder(session);
 
         return mapToResponse(pomodoroSessionRepository.save(session));
     }
@@ -188,6 +204,7 @@ public class PomodoroSessionService {
         session.setStatus(PomodoroStatus.CANCELLED);
         session.setEndedAt(OffsetDateTime.now());
         session.setPausedAt(null);
+        notificationService.cancelRestReminder(session);
 
         return mapToResponse(pomodoroSessionRepository.save(session));
     }
