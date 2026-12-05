@@ -10,8 +10,7 @@ import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
-public interface PomodoroSessionRepository
-        extends JpaRepository<PomodoroSession, UUID> {
+public interface PomodoroSessionRepository extends JpaRepository<PomodoroSession, UUID> {
 
     List<PomodoroSession> findAllByUserId(UUID userId);
 
@@ -29,4 +28,9 @@ public interface PomodoroSessionRepository
     );
 
     List<PomodoroSession> findAllByTaskId(UUID taskId);
+
+    boolean existsByUserIdAndStatus(
+            UUID userId,
+            PomodoroStatus status
+    );
 }
