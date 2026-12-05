@@ -44,4 +44,10 @@ public interface TaskRepository extends JpaRepository<Task, UUID> {
             OffsetDateTime start,
             OffsetDateTime end
     );
+
+    boolean existsByUserIdAndRecurrenceGroupIdAndDueAt(
+            UUID userId,
+            UUID recurrenceGroupId,
+            OffsetDateTime dueAt
+    );
 }

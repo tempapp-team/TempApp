@@ -64,6 +64,9 @@ public class Task {
     @Column(name = "recurrence_rule", columnDefinition = "TEXT")
     private String recurrenceRule;
 
+    @Column(name = "recurrence_group_id")
+    private UUID recurrenceGroupId;
+
     @Column(name = "completed_at")
     private OffsetDateTime completedAt;
 
@@ -188,5 +191,13 @@ public class Task {
 
     public OffsetDateTime getUpdatedAt() {
         return updatedAt;
+    }
+
+    public UUID getRecurrenceGroupId() {
+        return recurrenceGroupId;
+    }
+
+    public void setRecurrenceGroupId(UUID recurrenceGroupId) {
+        this.recurrenceGroupId = recurrenceGroupId;
     }
 }

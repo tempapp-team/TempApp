@@ -14,7 +14,10 @@ import com.tempapp.repository.UserRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.time.OffsetDateTime;
 import java.util.List;
+import java.util.Locale;
+import java.util.Objects;
 import java.util.UUID;
 
 @Service
@@ -47,7 +50,6 @@ public class TaskService {
         task.setUser(user);
         task.setTitle(request.getTitle());
         task.setDescription(request.getDescription());
-
         task.setStatus(TaskStatus.NEW);
 
         task.setPriority(
@@ -62,7 +64,14 @@ public class TaskService {
         task.setEstimatedDurationMinutes(
                 request.getEstimatedDurationMinutes()
         );
-        task.setRecurrenceRule(request.getRecurrenceRule());
+
+        String recurrenceRule = request.getRecurrenceRule();
+
+        if (recurrenceRule != null) {
+            recurrenceRule = recurrenceRule.toUpperCase(Locale.ROOT);
+            task.setRecurrenceRule(recurrenceRule);
+            task.setRecurrenceGroupId(UUID.randomUUID());
+        }
 
         if (request.getParentTaskId() != null) {
             Task parentTask = taskRepository
@@ -78,7 +87,6 @@ public class TaskService {
 
         Task savedTask = taskRepository.save(task);
 
-        // Создаём уведомление о новой задаче.
         notificationService.createNewTaskNotification(savedTask);
 
         return mapToResponse(savedTask);
@@ -92,7 +100,6 @@ public class TaskService {
                 .map(this::mapToResponse)
                 .toList();
     }
-
 
     @Transactional(readOnly = true)
     public List<TaskResponse> getFilteredTasks(
@@ -154,7 +161,6 @@ public class TaskService {
                 .toList();
     }
 
-
     @Transactional(readOnly = true)
     public TaskResponse getTask(UUID userId, UUID taskId) {
 
@@ -169,13 +175,11 @@ public class TaskService {
     @Transactional(readOnly = true)
     public List<TaskResponse> getSubtasks(UUID userId, UUID parentTaskId) {
 
-        // Проверяем, что родительская задача принадлежит текущему пользователю
         taskRepository.findByIdAndUserId(parentTaskId, userId)
                 .orElseThrow(() ->
                         new ResourceNotFoundException("Задача не найдена")
                 );
 
-        // Получаем все подзадачи этой задачи
         return taskRepository.findAllByParentTaskId(parentTaskId)
                 .stream()
                 .map(this::mapToResponse)
@@ -205,6 +209,7 @@ public class TaskService {
                 task.getEstimatedDurationMinutes()
         );
         response.setRecurrenceRule(task.getRecurrenceRule());
+        response.setRecurrenceGroupId(task.getRecurrenceGroupId());
         response.setCompletedAt(task.getCompletedAt());
         response.setCreatedAt(task.getCreatedAt());
         response.setUpdatedAt(task.getUpdatedAt());
@@ -223,8 +228,7 @@ public class TaskService {
                         new ResourceNotFoundException("Задача не найдена")
                 );
 
-        // Запоминаем прежние значения до обновления.
-        java.time.OffsetDateTime oldDueAt = task.getDueAt();
+        OffsetDateTime oldDueAt = task.getDueAt();
         TaskStatus oldStatus = task.getStatus();
 
         task.setTitle(request.getTitle());
@@ -235,17 +239,32 @@ public class TaskService {
         task.setImportant(request.isImportant());
         task.setUrgent(request.isUrgent());
         task.setDueAt(request.getDueAt());
+
         task.setEstimatedDurationMinutes(
                 request.getEstimatedDurationMinutes()
         );
-        task.setRecurrenceRule(request.getRecurrenceRule());
+
+        String recurrenceRule = request.getRecurrenceRule();
+
+        if (recurrenceRule != null) {
+            recurrenceRule = recurrenceRule.toUpperCase(Locale.ROOT);
+
+            task.setRecurrenceRule(recurrenceRule);
+
+            if (task.getRecurrenceGroupId() == null) {
+                task.setRecurrenceGroupId(UUID.randomUUID());
+            }
+        } else {
+            task.setRecurrenceRule(null);
+            task.setRecurrenceGroupId(null);
+        }
 
         if (request.getStatus() != null) {
             task.setStatus(request.getStatus());
 
             if (request.getStatus() == TaskStatus.COMPLETED) {
                 if (task.getCompletedAt() == null) {
-                    task.setCompletedAt(java.time.OffsetDateTime.now());
+                    task.setCompletedAt(OffsetDateTime.now());
                 }
             } else {
                 task.setCompletedAt(null);
@@ -254,24 +273,98 @@ public class TaskService {
 
         Task updatedTask = taskRepository.save(task);
 
-        // Уведомление создаётся только при переходе в COMPLETED.
         if (oldStatus != TaskStatus.COMPLETED
                 && updatedTask.getStatus() == TaskStatus.COMPLETED) {
+
             notificationService.createTaskCompletedNotification(updatedTask);
+
+            createNextRecurringTask(updatedTask);
         }
 
-        // Уведомление создаётся только при фактическом изменении срока.
-        if (!java.util.Objects.equals(oldDueAt, updatedTask.getDueAt())) {
+        if (!Objects.equals(oldDueAt, updatedTask.getDueAt())) {
             notificationService.createTaskRescheduledNotification(updatedTask);
         }
 
         return mapToResponse(updatedTask);
     }
 
+    private void createNextRecurringTask(Task completedTask) {
 
+        String recurrenceRule = completedTask.getRecurrenceRule();
+
+        if (recurrenceRule == null || recurrenceRule.isBlank()) {
+            return;
+        }
+
+        OffsetDateTime currentDueAt = completedTask.getDueAt();
+
+        if (currentDueAt == null) {
+            return;
+        }
+
+        UUID recurrenceGroupId = completedTask.getRecurrenceGroupId();
+
+        if (recurrenceGroupId == null) {
+            recurrenceGroupId = UUID.randomUUID();
+            completedTask.setRecurrenceGroupId(recurrenceGroupId);
+        }
+
+        OffsetDateTime nextDueAt;
+
+        switch (recurrenceRule.toUpperCase(Locale.ROOT)) {
+            case "DAILY" ->
+                    nextDueAt = currentDueAt.plusDays(1);
+
+            case "WEEKLY" ->
+                    nextDueAt = currentDueAt.plusWeeks(1);
+
+            case "MONTHLY" ->
+                    nextDueAt = currentDueAt.plusMonths(1);
+
+            default -> {
+                return;
+            }
+        }
+
+        boolean alreadyExists =
+                taskRepository.existsByUserIdAndRecurrenceGroupIdAndDueAt(
+                        completedTask.getUser().getId(),
+                        recurrenceGroupId,
+                        nextDueAt
+                );
+
+        if (alreadyExists) {
+            return;
+        }
+
+        Task nextTask = new Task();
+
+        nextTask.setUser(completedTask.getUser());
+        nextTask.setTitle(completedTask.getTitle());
+        nextTask.setDescription(completedTask.getDescription());
+        nextTask.setStatus(TaskStatus.NEW);
+        nextTask.setPriority(completedTask.getPriority());
+        nextTask.setImportant(completedTask.isImportant());
+        nextTask.setUrgent(completedTask.isUrgent());
+        nextTask.setDueAt(nextDueAt);
+        nextTask.setEstimatedDurationMinutes(
+                completedTask.getEstimatedDurationMinutes()
+        );
+        nextTask.setRecurrenceRule(recurrenceRule.toUpperCase(Locale.ROOT));
+        nextTask.setRecurrenceGroupId(recurrenceGroupId);
+
+        Task savedNextTask = taskRepository.save(nextTask);
+
+        notificationService.createNewTaskNotification(savedNextTask);
+    }
+
+    @Transactional
     public void deleteTask(UUID userId, UUID taskId) {
+
         Task task = taskRepository.findByIdAndUserId(taskId, userId)
-                .orElseThrow(() -> new ResourceNotFoundException("Задача не найдена"));
+                .orElseThrow(() ->
+                        new ResourceNotFoundException("Задача не найдена")
+                );
 
         taskRepository.delete(task);
     }

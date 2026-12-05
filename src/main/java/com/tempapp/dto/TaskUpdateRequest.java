@@ -5,6 +5,7 @@ import com.tempapp.enums.TaskStatus;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Positive;
 import jakarta.validation.constraints.Size;
+import jakarta.validation.constraints.Pattern;
 
 import java.time.OffsetDateTime;
 
@@ -29,6 +30,11 @@ public class TaskUpdateRequest {
     @Positive(message = "Продолжительность должна быть положительным числом")
     private Integer estimatedDurationMinutes;
 
+    @Pattern(
+            regexp = "DAILY|WEEKLY|MONTHLY",
+            flags = Pattern.Flag.CASE_INSENSITIVE,
+            message = "Допустимые правила повторения: DAILY, WEEKLY, MONTHLY"
+    )
     private String recurrenceRule;
 
     public String getTitle() {

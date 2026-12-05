@@ -5,6 +5,7 @@ import com.tempapp.enums.TaskPriority;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Positive;
 import jakarta.validation.constraints.Size;
+import jakarta.validation.constraints.Pattern;
 
 import java.time.OffsetDateTime;
 import java.util.UUID;
@@ -28,6 +29,11 @@ public class TaskCreateRequest {
     @Positive(message = "Продолжительность должна быть положительным числом")
     private Integer estimatedDurationMinutes;
 
+    @Pattern(
+            regexp = "DAILY|WEEKLY|MONTHLY",
+            flags = Pattern.Flag.CASE_INSENSITIVE,
+            message = "Допустимые правила повторения: DAILY, WEEKLY, MONTHLY"
+    )
     private String recurrenceRule;
 
     private UUID parentTaskId;
