@@ -288,6 +288,61 @@ public class TaskService {
         return mapToResponse(updatedTask);
     }
 
+
+    @Transactional
+    public TaskResponse completeTaskFromTelegram(UUID userId, UUID taskId) {
+
+        Task task = taskRepository.findByIdAndUserId(taskId, userId)
+                .orElseThrow(() ->
+                        new ResourceNotFoundException("Task not found")
+                );
+
+        if (task.getStatus() != TaskStatus.COMPLETED) {
+            task.setStatus(TaskStatus.COMPLETED);
+            task.setCompletedAt(OffsetDateTime.now());
+
+            Task completedTask = taskRepository.save(task);
+
+            // Отдельное уведомление не создаём:
+            // TelegramUpdateProcessor уже отправляет ответ пользователю.
+
+            createNextRecurringTask(completedTask);
+
+            return mapToResponse(completedTask);
+        }
+
+        return mapToResponse(task);
+    }
+
+
+    @Transactional
+    public TaskResponse renameTaskFromTelegram(
+            UUID userId,
+            UUID taskId,
+            String newTitle
+    ) {
+        if (newTitle == null || newTitle.isBlank()) {
+            throw new IllegalArgumentException("Task title cannot be empty");
+        }
+
+        String title = newTitle.trim();
+
+        if (title.length() > 255) {
+            throw new IllegalArgumentException(
+                    "Task title cannot exceed 255 characters"
+            );
+        }
+
+        Task task = taskRepository.findByIdAndUserId(taskId, userId)
+                .orElseThrow(() ->
+                        new ResourceNotFoundException("Task not found")
+                );
+
+        task.setTitle(title);
+
+        return mapToResponse(taskRepository.save(task));
+    }
+
     private void createNextRecurringTask(Task completedTask) {
 
         String recurrenceRule = completedTask.getRecurrenceRule();
