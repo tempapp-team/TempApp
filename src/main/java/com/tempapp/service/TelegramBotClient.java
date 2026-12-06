@@ -30,7 +30,7 @@ public class TelegramBotClient {
             // Настраиваем HTTP-прокси v2rayN
             HttpClient httpClient = HttpClient.newBuilder()
                     .proxy(ProxySelector.of(
-                            new InetSocketAddress("127.0.0.1", 10801)
+                            new InetSocketAddress("127.0.0.1", 10809)
                     ))
                     .connectTimeout(Duration.ofSeconds(15))
                     .build();
