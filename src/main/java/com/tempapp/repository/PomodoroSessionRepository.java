@@ -1,4 +1,3 @@
-
 package com.tempapp.repository;
 
 import com.tempapp.entity.PomodoroSession;
@@ -32,5 +31,12 @@ public interface PomodoroSessionRepository extends JpaRepository<PomodoroSession
     boolean existsByUserIdAndStatus(
             UUID userId,
             PomodoroStatus status
+    );
+
+    List<PomodoroSession> findAllByUserIdAndStatusAndStartedAtGreaterThanEqualAndStartedAtLessThan(
+            UUID userId,
+            PomodoroStatus status,
+            OffsetDateTime start,
+            OffsetDateTime end
     );
 }
