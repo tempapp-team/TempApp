@@ -1,0 +1,2005 @@
+﻿package com.tempapp.dto;
+
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
+
+public class ChecklistCreateRequest {
+
+    @NotBlank(message = "Название чек-листа обязательно")
+    @Size(max = 255, message = "Название не должно превышать 255 символов")
+    private String title;
+
+    private Integer position;
+
+    public String getTitle() {
+        return title;
+    }
+
+    public void setTitle(String title) {
+        this.title = title;
+    }
+
+    public Integer getPosition() {
+        return position;
+    }
+
+    public void setPosition(Integer position) {
+        this.position = position;
+    }
+}
+package com.tempapp.dto;
+
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
+
+public class ChecklistItemCreateRequest {
+
+    @NotBlank(message = "Текст элемента обязателен")
+    @Size(max = 500, message = "Текст не должен превышать 500 символов")
+    private String content;
+
+    private Integer position;
+
+    public String getContent() {
+        return content;
+    }
+
+    public void setContent(String content) {
+        this.content = content;
+    }
+
+    public Integer getPosition() {
+        return position;
+    }
+
+    public void setPosition(Integer position) {
+        this.position = position;
+    }
+}
+package com.tempapp.dto;
+
+import java.time.OffsetDateTime;
+import java.util.UUID;
+
+public class ChecklistItemResponse {
+
+    private UUID id;
+    private UUID checklistId;
+    private String content;
+    private boolean completed;
+    private Integer position;
+    private OffsetDateTime completedAt;
+    private OffsetDateTime createdAt;
+
+    public UUID getId() {
+        return id;
+    }
+
+    public void setId(UUID id) {
+        this.id = id;
+    }
+
+    public UUID getChecklistId() {
+        return checklistId;
+    }
+
+    public void setChecklistId(UUID checklistId) {
+        this.checklistId = checklistId;
+    }
+
+    public String getContent() {
+        return content;
+    }
+
+    public void setContent(String content) {
+        this.content = content;
+    }
+
+    public boolean isCompleted() {
+        return completed;
+    }
+
+    public void setCompleted(boolean completed) {
+        this.completed = completed;
+    }
+
+    public Integer getPosition() {
+        return position;
+    }
+
+    public void setPosition(Integer position) {
+        this.position = position;
+    }
+
+    public OffsetDateTime getCompletedAt() {
+        return completedAt;
+    }
+
+    public void setCompletedAt(OffsetDateTime completedAt) {
+        this.completedAt = completedAt;
+    }
+
+    public OffsetDateTime getCreatedAt() {
+        return createdAt;
+    }
+
+    public void setCreatedAt(OffsetDateTime createdAt) {
+        this.createdAt = createdAt;
+    }
+}
+package com.tempapp.dto;
+
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
+
+public class ChecklistItemUpdateRequest {
+
+    @NotBlank(message = "Текст элемента обязателен")
+    @Size(max = 500, message = "Текст не должен превышать 500 символов")
+    private String content;
+
+    private Boolean completed;
+
+    private Integer position;
+
+    public String getContent() {
+        return content;
+    }
+
+    public void setContent(String content) {
+        this.content = content;
+    }
+
+    public Boolean getCompleted() {
+        return completed;
+    }
+
+    public void setCompleted(Boolean completed) {
+        this.completed = completed;
+    }
+
+    public Integer getPosition() {
+        return position;
+    }
+
+    public void setPosition(Integer position) {
+        this.position = position;
+    }
+}
+package com.tempapp.dto;
+
+import java.time.OffsetDateTime;
+import java.util.UUID;
+
+public class ChecklistResponse {
+
+    private UUID id;
+    private UUID taskId;
+    private String title;
+    private Integer position;
+    private OffsetDateTime createdAt;
+
+    public UUID getId() {
+        return id;
+    }
+
+    public void setId(UUID id) {
+        this.id = id;
+    }
+
+    public UUID getTaskId() {
+        return taskId;
+    }
+
+    public void setTaskId(UUID taskId) {
+        this.taskId = taskId;
+    }
+
+    public String getTitle() {
+        return title;
+    }
+
+    public void setTitle(String title) {
+        this.title = title;
+    }
+
+    public Integer getPosition() {
+        return position;
+    }
+
+    public void setPosition(Integer position) {
+        this.position = position;
+    }
+
+    public OffsetDateTime getCreatedAt() {
+        return createdAt;
+    }
+
+    public void setCreatedAt(OffsetDateTime createdAt) {
+        this.createdAt = createdAt;
+    }
+}
+package com.tempapp.dto;
+
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
+
+public class ChecklistUpdateRequest {
+
+    @NotBlank(message = "Название чек-листа обязательно")
+    @Size(max = 255, message = "Название не должно превышать 255 символов")
+    private String title;
+
+    private Integer position;
+
+    public String getTitle() {
+        return title;
+    }
+
+    public void setTitle(String title) {
+        this.title = title;
+    }
+
+    public Integer getPosition() {
+        return position;
+    }
+
+    public void setPosition(Integer position) {
+        this.position = position;
+    }
+}
+
+package com.tempapp.dto;
+
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
+
+import java.time.OffsetDateTime;
+
+public class EventCreateRequest {
+
+    @NotBlank(message = "Название события обязательно")
+    @Size(max = 255, message = "Название не должно превышать 255 символов")
+    private String title;
+
+    private String description;
+
+    @Size(max = 255, message = "Место проведения не должно превышать 255 символов")
+    private String location;
+
+    @Size(max = 30, message = "Цвет не должен превышать 30 символов")
+    private String color;
+
+    @NotNull(message = "Дата начала обязательна")
+    private OffsetDateTime startAt;
+
+    @NotNull(message = "Дата окончания обязательна")
+    private OffsetDateTime endAt;
+
+    private String recurrenceRule;
+
+    public String getTitle() {
+        return title;
+    }
+
+    public void setTitle(String title) {
+        this.title = title;
+    }
+
+    public String getDescription() {
+        return description;
+    }
+
+    public void setDescription(String description) {
+        this.description = description;
+    }
+
+    public String getLocation() {
+        return location;
+    }
+
+    public void setLocation(String location) {
+        this.location = location;
+    }
+
+    public String getColor() {
+        return color;
+    }
+
+    public void setColor(String color) {
+        this.color = color;
+    }
+
+    public OffsetDateTime getStartAt() {
+        return startAt;
+    }
+
+    public void setStartAt(OffsetDateTime startAt) {
+        this.startAt = startAt;
+    }
+
+    public OffsetDateTime getEndAt() {
+        return endAt;
+    }
+
+    public void setEndAt(OffsetDateTime endAt) {
+        this.endAt = endAt;
+    }
+
+    public String getRecurrenceRule() {
+        return recurrenceRule;
+    }
+
+    public void setRecurrenceRule(String recurrenceRule) {
+        this.recurrenceRule = recurrenceRule;
+    }
+}
+
+package com.tempapp.dto;
+
+import java.time.OffsetDateTime;
+import java.util.UUID;
+
+public class EventResponse {
+
+    private UUID id;
+    private String title;
+    private String description;
+    private String location;
+    private String color;
+    private OffsetDateTime startAt;
+    private OffsetDateTime endAt;
+    private String recurrenceRule;
+    private OffsetDateTime createdAt;
+    private OffsetDateTime updatedAt;
+
+    public UUID getId() {
+        return id;
+    }
+
+    public void setId(UUID id) {
+        this.id = id;
+    }
+
+    public String getTitle() {
+        return title;
+    }
+
+    public void setTitle(String title) {
+        this.title = title;
+    }
+
+    public String getDescription() {
+        return description;
+    }
+
+    public void setDescription(String description) {
+        this.description = description;
+    }
+
+    public String getLocation() {
+        return location;
+    }
+
+    public void setLocation(String location) {
+        this.location = location;
+    }
+
+    public String getColor() {
+        return color;
+    }
+
+    public void setColor(String color) {
+        this.color = color;
+    }
+
+    public OffsetDateTime getStartAt() {
+        return startAt;
+    }
+
+    public void setStartAt(OffsetDateTime startAt) {
+        this.startAt = startAt;
+    }
+
+    public OffsetDateTime getEndAt() {
+        return endAt;
+    }
+
+    public void setEndAt(OffsetDateTime endAt) {
+        this.endAt = endAt;
+    }
+
+    public String getRecurrenceRule() {
+        return recurrenceRule;
+    }
+
+    public void setRecurrenceRule(String recurrenceRule) {
+        this.recurrenceRule = recurrenceRule;
+    }
+
+    public OffsetDateTime getCreatedAt() {
+        return createdAt;
+    }
+
+    public void setCreatedAt(OffsetDateTime createdAt) {
+        this.createdAt = createdAt;
+    }
+
+    public OffsetDateTime getUpdatedAt() {
+        return updatedAt;
+    }
+
+    public void setUpdatedAt(OffsetDateTime updatedAt) {
+        this.updatedAt = updatedAt;
+    }
+}
+
+package com.tempapp.dto;
+
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
+
+import java.time.OffsetDateTime;
+
+public class EventUpdateRequest {
+
+    @NotBlank(message = "Название события обязательно")
+    @Size(max = 255, message = "Название не должно превышать 255 символов")
+    private String title;
+
+    private String description;
+
+    @Size(max = 255, message = "Место проведения не должно превышать 255 символов")
+    private String location;
+
+    @Size(max = 30, message = "Цвет не должен превышать 30 символов")
+    private String color;
+
+    @NotNull(message = "Дата начала обязательна")
+    private OffsetDateTime startAt;
+
+    @NotNull(message = "Дата окончания обязательна")
+    private OffsetDateTime endAt;
+
+    private String recurrenceRule;
+
+    public String getTitle() {
+        return title;
+    }
+
+    public void setTitle(String title) {
+        this.title = title;
+    }
+
+    public String getDescription() {
+        return description;
+    }
+
+    public void setDescription(String description) {
+        this.description = description;
+    }
+
+    public String getLocation() {
+        return location;
+    }
+
+    public void setLocation(String location) {
+        this.location = location;
+    }
+
+    public String getColor() {
+        return color;
+    }
+
+    public void setColor(String color) {
+        this.color = color;
+    }
+
+    public OffsetDateTime getStartAt() {
+        return startAt;
+    }
+
+    public void setStartAt(OffsetDateTime startAt) {
+        this.startAt = startAt;
+    }
+
+    public OffsetDateTime getEndAt() {
+        return endAt;
+    }
+
+    public void setEndAt(OffsetDateTime endAt) {
+        this.endAt = endAt;
+    }
+
+    public String getRecurrenceRule() {
+        return recurrenceRule;
+    }
+
+    public void setRecurrenceRule(String recurrenceRule) {
+        this.recurrenceRule = recurrenceRule;
+    }
+}
+
+package com.tempapp.dto;
+
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
+
+public class LoginRequest {
+
+    @NotBlank(message = "Email обязателен")
+    @Email(message = "Некорректный формат email")
+    @Size(max = 255, message = "Email слишком длинный")
+    private String email;
+
+    @NotBlank(message = "Пароль обязателен")
+    private String password;
+
+    public String getEmail() {
+        return email;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
+    }
+
+    public String getPassword() {
+        return password;
+    }
+
+    public void setPassword(String password) {
+        this.password = password;
+    }
+}
+
+package com.tempapp.dto;
+
+public class LoginResponse {
+
+    private String accessToken;
+    private String refreshToken;
+    private String tokenType;
+    private long expiresIn;
+
+    public LoginResponse(
+            String accessToken,
+            String refreshToken,
+            long expiresIn
+    ) {
+        this.accessToken = accessToken;
+        this.refreshToken = refreshToken;
+        this.tokenType = "Bearer";
+        this.expiresIn = expiresIn;
+    }
+
+    public String getAccessToken() {
+        return accessToken;
+    }
+
+    public String getRefreshToken() {
+        return refreshToken;
+    }
+
+    public String getTokenType() {
+        return tokenType;
+    }
+
+    public long getExpiresIn() {
+        return expiresIn;
+    }
+}
+
+package com.tempapp.dto;
+
+import com.tempapp.enums.NotificationChannel;
+import com.tempapp.enums.NotificationStatus;
+
+import java.time.OffsetDateTime;
+import java.util.UUID;
+
+public class NotificationResponse {
+
+    private UUID id;
+    private UUID taskId;
+    private UUID eventId;
+    private String type;
+    private NotificationChannel channel;
+    private NotificationStatus status;
+    private OffsetDateTime scheduledAt;
+    private OffsetDateTime sentAt;
+    private String errorMessage;
+    private OffsetDateTime createdAt;
+
+    public NotificationResponse() {
+    }
+
+    public NotificationResponse(
+            UUID id,
+            UUID taskId,
+            UUID eventId,
+            String type,
+            NotificationChannel channel,
+            NotificationStatus status,
+            OffsetDateTime scheduledAt,
+            OffsetDateTime sentAt,
+            String errorMessage,
+            OffsetDateTime createdAt
+    ) {
+        this.id = id;
+        this.taskId = taskId;
+        this.eventId = eventId;
+        this.type = type;
+        this.channel = channel;
+        this.status = status;
+        this.scheduledAt = scheduledAt;
+        this.sentAt = sentAt;
+        this.errorMessage = errorMessage;
+        this.createdAt = createdAt;
+    }
+
+    public UUID getId() {
+        return id;
+    }
+
+    public UUID getTaskId() {
+        return taskId;
+    }
+
+    public UUID getEventId() {
+        return eventId;
+    }
+
+    public String getType() {
+        return type;
+    }
+
+    public NotificationChannel getChannel() {
+        return channel;
+    }
+
+    public NotificationStatus getStatus() {
+        return status;
+    }
+
+    public OffsetDateTime getScheduledAt() {
+        return scheduledAt;
+    }
+
+    public OffsetDateTime getSentAt() {
+        return sentAt;
+    }
+
+    public String getErrorMessage() {
+        return errorMessage;
+    }
+
+    public OffsetDateTime getCreatedAt() {
+        return createdAt;
+    }
+}
+
+package com.tempapp.dto;
+
+import java.time.LocalTime;
+
+public class NotificationSettingsResponse {
+
+    private boolean notifyNewTasks;
+    private boolean notifyDeadlines;
+    private boolean notifyCompletedTasks;
+    private boolean notifyRescheduledTasks;
+    private boolean notifyEvents;
+    private boolean notifyRest;
+
+    private boolean deadline24h;
+    private boolean deadline1h;
+    private boolean deadline15m;
+
+    private LocalTime quietHoursStart;
+    private LocalTime quietHoursEnd;
+
+    private Integer maxNotificationsPerDay;
+
+    private boolean use24HourFormat;
+
+    public boolean isNotifyNewTasks() {
+        return notifyNewTasks;
+    }
+
+    public void setNotifyNewTasks(boolean notifyNewTasks) {
+        this.notifyNewTasks = notifyNewTasks;
+    }
+
+    public boolean isNotifyDeadlines() {
+        return notifyDeadlines;
+    }
+
+    public void setNotifyDeadlines(boolean notifyDeadlines) {
+        this.notifyDeadlines = notifyDeadlines;
+    }
+
+    public boolean isNotifyCompletedTasks() {
+        return notifyCompletedTasks;
+    }
+
+    public void setNotifyCompletedTasks(boolean notifyCompletedTasks) {
+        this.notifyCompletedTasks = notifyCompletedTasks;
+    }
+
+    public boolean isNotifyRescheduledTasks() {
+        return notifyRescheduledTasks;
+    }
+
+    public void setNotifyRescheduledTasks(boolean notifyRescheduledTasks) {
+        this.notifyRescheduledTasks = notifyRescheduledTasks;
+    }
+
+    public boolean isNotifyEvents() {
+        return notifyEvents;
+    }
+
+    public void setNotifyEvents(boolean notifyEvents) {
+        this.notifyEvents = notifyEvents;
+    }
+
+    public boolean isNotifyRest() {
+        return notifyRest;
+    }
+
+    public void setNotifyRest(boolean notifyRest) {
+        this.notifyRest = notifyRest;
+    }
+
+    public boolean isDeadline24h() {
+        return deadline24h;
+    }
+
+    public void setDeadline24h(boolean deadline24h) {
+        this.deadline24h = deadline24h;
+    }
+
+    public boolean isDeadline1h() {
+        return deadline1h;
+    }
+
+    public void setDeadline1h(boolean deadline1h) {
+        this.deadline1h = deadline1h;
+    }
+
+    public boolean isDeadline15m() {
+        return deadline15m;
+    }
+
+    public void setDeadline15m(boolean deadline15m) {
+        this.deadline15m = deadline15m;
+    }
+
+    public LocalTime getQuietHoursStart() {
+        return quietHoursStart;
+    }
+
+    public void setQuietHoursStart(LocalTime quietHoursStart) {
+        this.quietHoursStart = quietHoursStart;
+    }
+
+    public LocalTime getQuietHoursEnd() {
+        return quietHoursEnd;
+    }
+
+    public void setQuietHoursEnd(LocalTime quietHoursEnd) {
+        this.quietHoursEnd = quietHoursEnd;
+    }
+
+    public Integer getMaxNotificationsPerDay() {
+        return maxNotificationsPerDay;
+    }
+
+    public void setMaxNotificationsPerDay(Integer maxNotificationsPerDay) {
+        this.maxNotificationsPerDay = maxNotificationsPerDay;
+    }
+
+    public boolean isUse24HourFormat() {
+        return use24HourFormat;
+    }
+
+    public void setUse24HourFormat(boolean use24HourFormat) {
+        this.use24HourFormat = use24HourFormat;
+    }
+}
+
+package com.tempapp.dto;
+
+import java.time.LocalTime;
+
+public class NotificationSettingsUpdateRequest {
+
+    private boolean notifyNewTasks;
+    private boolean notifyDeadlines;
+    private boolean notifyCompletedTasks;
+    private boolean notifyRescheduledTasks;
+    private boolean notifyEvents;
+    private boolean notifyRest;
+
+    private boolean deadline24h;
+    private boolean deadline1h;
+    private boolean deadline15m;
+
+    private LocalTime quietHoursStart;
+    private LocalTime quietHoursEnd;
+
+    private Integer maxNotificationsPerDay;
+
+    private boolean use24HourFormat;
+
+    public boolean isNotifyNewTasks() {
+        return notifyNewTasks;
+    }
+
+    public void setNotifyNewTasks(boolean notifyNewTasks) {
+        this.notifyNewTasks = notifyNewTasks;
+    }
+
+    public boolean isNotifyDeadlines() {
+        return notifyDeadlines;
+    }
+
+    public void setNotifyDeadlines(boolean notifyDeadlines) {
+        this.notifyDeadlines = notifyDeadlines;
+    }
+
+    public boolean isNotifyCompletedTasks() {
+        return notifyCompletedTasks;
+    }
+
+    public void setNotifyCompletedTasks(boolean notifyCompletedTasks) {
+        this.notifyCompletedTasks = notifyCompletedTasks;
+    }
+
+    public boolean isNotifyRescheduledTasks() {
+        return notifyRescheduledTasks;
+    }
+
+    public void setNotifyRescheduledTasks(boolean notifyRescheduledTasks) {
+        this.notifyRescheduledTasks = notifyRescheduledTasks;
+    }
+
+    public boolean isNotifyEvents() {
+        return notifyEvents;
+    }
+
+    public void setNotifyEvents(boolean notifyEvents) {
+        this.notifyEvents = notifyEvents;
+    }
+
+    public boolean isNotifyRest() {
+        return notifyRest;
+    }
+
+    public void setNotifyRest(boolean notifyRest) {
+        this.notifyRest = notifyRest;
+    }
+
+    public boolean isDeadline24h() {
+        return deadline24h;
+    }
+
+    public void setDeadline24h(boolean deadline24h) {
+        this.deadline24h = deadline24h;
+    }
+
+    public boolean isDeadline1h() {
+        return deadline1h;
+    }
+
+    public void setDeadline1h(boolean deadline1h) {
+        this.deadline1h = deadline1h;
+    }
+
+    public boolean isDeadline15m() {
+        return deadline15m;
+    }
+
+    public void setDeadline15m(boolean deadline15m) {
+        this.deadline15m = deadline15m;
+    }
+
+    public LocalTime getQuietHoursStart() {
+        return quietHoursStart;
+    }
+
+    public void setQuietHoursStart(LocalTime quietHoursStart) {
+        this.quietHoursStart = quietHoursStart;
+    }
+
+    public LocalTime getQuietHoursEnd() {
+        return quietHoursEnd;
+    }
+
+    public void setQuietHoursEnd(LocalTime quietHoursEnd) {
+        this.quietHoursEnd = quietHoursEnd;
+    }
+
+    public Integer getMaxNotificationsPerDay() {
+        return maxNotificationsPerDay;
+    }
+
+    public void setMaxNotificationsPerDay(Integer maxNotificationsPerDay) {
+        this.maxNotificationsPerDay = maxNotificationsPerDay;
+    }
+
+    public boolean isUse24HourFormat() {
+        return use24HourFormat;
+    }
+
+    public void setUse24HourFormat(boolean use24HourFormat) {
+        this.use24HourFormat = use24HourFormat;
+    }
+}
+package com.tempapp.dto;
+
+import java.time.LocalDate;
+
+public class PomodoroDailyStatisticsResponse {
+
+    private LocalDate date;
+    private long completedSessions;
+    private long totalWorkSeconds;
+    private long totalBreakSeconds;
+
+    public PomodoroDailyStatisticsResponse() {
+    }
+
+    public PomodoroDailyStatisticsResponse(
+            LocalDate date,
+            long completedSessions,
+            long totalWorkSeconds,
+            long totalBreakSeconds
+    ) {
+        this.date = date;
+        this.completedSessions = completedSessions;
+        this.totalWorkSeconds = totalWorkSeconds;
+        this.totalBreakSeconds = totalBreakSeconds;
+    }
+
+    public LocalDate getDate() {
+        return date;
+    }
+
+    public void setDate(LocalDate date) {
+        this.date = date;
+    }
+
+    public long getCompletedSessions() {
+        return completedSessions;
+    }
+
+    public void setCompletedSessions(long completedSessions) {
+        this.completedSessions = completedSessions;
+    }
+
+    public long getTotalWorkSeconds() {
+        return totalWorkSeconds;
+    }
+
+    public void setTotalWorkSeconds(long totalWorkSeconds) {
+        this.totalWorkSeconds = totalWorkSeconds;
+    }
+
+    public long getTotalBreakSeconds() {
+        return totalBreakSeconds;
+    }
+
+    public void setTotalBreakSeconds(long totalBreakSeconds) {
+        this.totalBreakSeconds = totalBreakSeconds;
+    }
+}
+
+package com.tempapp.dto;
+
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.Positive;
+import java.util.UUID;
+
+public class PomodoroSessionCreateRequest {
+
+    private UUID taskId;
+
+    @Min(value = 1, message = "Рабочая длительность должна быть положительной")
+    private Integer plannedWorkSeconds = 1500;
+
+    @Min(value = 0, message = "Длительность перерыва не может быть отрицательной")
+    private Integer plannedBreakSeconds = 300;
+
+    private boolean savePartialResult = false;
+
+    public UUID getTaskId() {
+        return taskId;
+    }
+
+    public void setTaskId(UUID taskId) {
+        this.taskId = taskId;
+    }
+
+    public Integer getPlannedWorkSeconds() {
+        return plannedWorkSeconds;
+    }
+
+    public void setPlannedWorkSeconds(Integer plannedWorkSeconds) {
+        this.plannedWorkSeconds = plannedWorkSeconds;
+    }
+
+    public Integer getPlannedBreakSeconds() {
+        return plannedBreakSeconds;
+    }
+
+    public void setPlannedBreakSeconds(Integer plannedBreakSeconds) {
+        this.plannedBreakSeconds = plannedBreakSeconds;
+    }
+
+    public boolean isSavePartialResult() {
+        return savePartialResult;
+    }
+
+    public void setSavePartialResult(boolean savePartialResult) {
+        this.savePartialResult = savePartialResult;
+    }
+}
+
+package com.tempapp.dto;
+
+import com.tempapp.enums.PomodoroStatus;
+
+import java.time.OffsetDateTime;
+import java.util.UUID;
+
+public class PomodoroSessionResponse {
+
+    private UUID id;
+    private UUID taskId;
+    private PomodoroStatus status;
+    private OffsetDateTime startedAt;
+    private OffsetDateTime pausedAt;
+    private OffsetDateTime endedAt;
+    private Integer plannedWorkSeconds;
+    private Integer plannedBreakSeconds;
+    private Integer actualWorkSeconds;
+    private Integer actualBreakSeconds;
+    private boolean savePartialResult;
+    private OffsetDateTime createdAt;
+
+    public UUID getId() {
+        return id;
+    }
+
+    public void setId(UUID id) {
+        this.id = id;
+    }
+
+    public UUID getTaskId() {
+        return taskId;
+    }
+
+    public void setTaskId(UUID taskId) {
+        this.taskId = taskId;
+    }
+
+    public PomodoroStatus getStatus() {
+        return status;
+    }
+
+    public void setStatus(PomodoroStatus status) {
+        this.status = status;
+    }
+
+    public OffsetDateTime getStartedAt() {
+        return startedAt;
+    }
+
+    public void setStartedAt(OffsetDateTime startedAt) {
+        this.startedAt = startedAt;
+    }
+
+    public OffsetDateTime getPausedAt() {
+        return pausedAt;
+    }
+
+    public void setPausedAt(OffsetDateTime pausedAt) {
+        this.pausedAt = pausedAt;
+    }
+
+    public OffsetDateTime getEndedAt() {
+        return endedAt;
+    }
+
+    public void setEndedAt(OffsetDateTime endedAt) {
+        this.endedAt = endedAt;
+    }
+
+    public Integer getPlannedWorkSeconds() {
+        return plannedWorkSeconds;
+    }
+
+    public void setPlannedWorkSeconds(Integer plannedWorkSeconds) {
+        this.plannedWorkSeconds = plannedWorkSeconds;
+    }
+
+    public Integer getPlannedBreakSeconds() {
+        return plannedBreakSeconds;
+    }
+
+    public void setPlannedBreakSeconds(Integer plannedBreakSeconds) {
+        this.plannedBreakSeconds = plannedBreakSeconds;
+    }
+
+    public Integer getActualWorkSeconds() {
+        return actualWorkSeconds;
+    }
+
+    public void setActualWorkSeconds(Integer actualWorkSeconds) {
+        this.actualWorkSeconds = actualWorkSeconds;
+    }
+
+    public Integer getActualBreakSeconds() {
+        return actualBreakSeconds;
+    }
+
+    public void setActualBreakSeconds(Integer actualBreakSeconds) {
+        this.actualBreakSeconds = actualBreakSeconds;
+    }
+
+    public boolean isSavePartialResult() {
+        return savePartialResult;
+    }
+
+    public void setSavePartialResult(boolean savePartialResult) {
+        this.savePartialResult = savePartialResult;
+    }
+
+    public OffsetDateTime getCreatedAt() {
+        return createdAt;
+    }
+
+    public void setCreatedAt(OffsetDateTime createdAt) {
+        this.createdAt = createdAt;
+    }
+}
+
+package com.tempapp.dto;
+
+import jakarta.validation.constraints.Min;
+
+public class PomodoroSessionUpdateRequest {
+
+    @Min(value = 0, message = "Фактическое время работы не может быть отрицательным")
+    private Integer actualWorkSeconds;
+
+    @Min(value = 0, message = "Фактическое время перерывов не может быть отрицательным")
+    private Integer actualBreakSeconds;
+
+    private Boolean savePartialResult;
+
+    public Integer getActualWorkSeconds() {
+        return actualWorkSeconds;
+    }
+
+    public void setActualWorkSeconds(Integer actualWorkSeconds) {
+        this.actualWorkSeconds = actualWorkSeconds;
+    }
+
+    public Integer getActualBreakSeconds() {
+        return actualBreakSeconds;
+    }
+
+    public void setActualBreakSeconds(Integer actualBreakSeconds) {
+        this.actualBreakSeconds = actualBreakSeconds;
+    }
+
+    public Boolean getSavePartialResult() {
+        return savePartialResult;
+    }
+
+    public void setSavePartialResult(Boolean savePartialResult) {
+        this.savePartialResult = savePartialResult;
+    }
+}
+package com.tempapp.dto;
+
+import java.util.UUID;
+
+public class PomodoroTaskStatisticsResponse {
+
+    private UUID taskId;
+    private String taskTitle;
+    private long completedSessions;
+    private long totalWorkSeconds;
+
+    public PomodoroTaskStatisticsResponse() {
+    }
+
+    public PomodoroTaskStatisticsResponse(
+            UUID taskId,
+            String taskTitle,
+            long completedSessions,
+            long totalWorkSeconds
+    ) {
+        this.taskId = taskId;
+        this.taskTitle = taskTitle;
+        this.completedSessions = completedSessions;
+        this.totalWorkSeconds = totalWorkSeconds;
+    }
+
+    public UUID getTaskId() {
+        return taskId;
+    }
+
+    public void setTaskId(UUID taskId) {
+        this.taskId = taskId;
+    }
+
+    public String getTaskTitle() {
+        return taskTitle;
+    }
+
+    public void setTaskTitle(String taskTitle) {
+        this.taskTitle = taskTitle;
+    }
+
+    public long getCompletedSessions() {
+        return completedSessions;
+    }
+
+    public void setCompletedSessions(long completedSessions) {
+        this.completedSessions = completedSessions;
+    }
+
+    public long getTotalWorkSeconds() {
+        return totalWorkSeconds;
+    }
+
+    public void setTotalWorkSeconds(long totalWorkSeconds) {
+        this.totalWorkSeconds = totalWorkSeconds;
+    }
+}
+package com.tempapp.dto;
+
+import java.time.LocalDate;
+import java.util.List;
+
+public class PomodoroWeeklyStatisticsResponse {
+
+    private LocalDate startDate;
+    private LocalDate endDate;
+    private long completedSessions;
+    private long totalWorkSeconds;
+    private long totalBreakSeconds;
+    private List<PomodoroDailyStatisticsResponse> dailyStatistics;
+
+    public PomodoroWeeklyStatisticsResponse() {
+    }
+
+    public PomodoroWeeklyStatisticsResponse(
+            LocalDate startDate,
+            LocalDate endDate,
+            long completedSessions,
+            long totalWorkSeconds,
+            long totalBreakSeconds,
+            List<PomodoroDailyStatisticsResponse> dailyStatistics
+    ) {
+        this.startDate = startDate;
+        this.endDate = endDate;
+        this.completedSessions = completedSessions;
+        this.totalWorkSeconds = totalWorkSeconds;
+        this.totalBreakSeconds = totalBreakSeconds;
+        this.dailyStatistics = dailyStatistics;
+    }
+
+    public LocalDate getStartDate() {
+        return startDate;
+    }
+
+    public void setStartDate(LocalDate startDate) {
+        this.startDate = startDate;
+    }
+
+    public LocalDate getEndDate() {
+        return endDate;
+    }
+
+    public void setEndDate(LocalDate endDate) {
+        this.endDate = endDate;
+    }
+
+    public long getCompletedSessions() {
+        return completedSessions;
+    }
+
+    public void setCompletedSessions(long completedSessions) {
+        this.completedSessions = completedSessions;
+    }
+
+    public long getTotalWorkSeconds() {
+        return totalWorkSeconds;
+    }
+
+    public void setTotalWorkSeconds(long totalWorkSeconds) {
+        this.totalWorkSeconds = totalWorkSeconds;
+    }
+
+    public long getTotalBreakSeconds() {
+        return totalBreakSeconds;
+    }
+
+    public void setTotalBreakSeconds(long totalBreakSeconds) {
+        this.totalBreakSeconds = totalBreakSeconds;
+    }
+
+    public List<PomodoroDailyStatisticsResponse> getDailyStatistics() {
+        return dailyStatistics;
+    }
+
+    public void setDailyStatistics(
+            List<PomodoroDailyStatisticsResponse> dailyStatistics
+    ) {
+        this.dailyStatistics = dailyStatistics;
+    }
+}
+
+package com.tempapp.dto;
+
+import jakarta.validation.constraints.NotBlank;
+
+public class RefreshRequest {
+
+    @NotBlank(message = "Refresh token обязателен")
+    private String refreshToken;
+
+    public String getRefreshToken() {
+        return refreshToken;
+    }
+
+    public void setRefreshToken(String refreshToken) {
+        this.refreshToken = refreshToken;
+    }
+}
+package com.tempapp.dto;
+
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
+
+public class TagCreateRequest {
+
+    @NotBlank(message = "Название тега обязательно")
+    @Size(max = 50, message = "Название тега не должно превышать 50 символов")
+    private String name;
+
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+}
+package com.tempapp.dto;
+
+import java.time.OffsetDateTime;
+import java.util.UUID;
+
+public class TagResponse {
+
+    private UUID id;
+    private String name;
+    private OffsetDateTime createdAt;
+
+    public UUID getId() {
+        return id;
+    }
+
+    public void setId(UUID id) {
+        this.id = id;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public OffsetDateTime getCreatedAt() {
+        return createdAt;
+    }
+
+    public void setCreatedAt(OffsetDateTime createdAt) {
+        this.createdAt = createdAt;
+    }
+}
+package com.tempapp.dto;
+
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
+
+public class TagUpdateRequest {
+
+    @NotBlank(message = "Название тега обязательно")
+    @Size(max = 50, message = "Название тега не должно превышать 50 символов")
+    private String name;
+
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+}
+
+package com.tempapp.dto;
+
+import com.tempapp.enums.TaskPriority;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Positive;
+import jakarta.validation.constraints.Size;
+import jakarta.validation.constraints.Pattern;
+
+import java.time.OffsetDateTime;
+import java.util.UUID;
+
+public class TaskCreateRequest {
+
+    @NotBlank(message = "Название задачи обязательно")
+    @Size(max = 255, message = "Название задачи не должно превышать 255 символов")
+    private String title;
+
+    private String description;
+
+    private TaskPriority priority;
+
+    private boolean important;
+
+    private boolean urgent;
+
+    private OffsetDateTime dueAt;
+
+    @Positive(message = "Продолжительность должна быть положительным числом")
+    private Integer estimatedDurationMinutes;
+
+    @Pattern(
+            regexp = "DAILY|WEEKLY|MONTHLY",
+            flags = Pattern.Flag.CASE_INSENSITIVE,
+            message = "Допустимые правила повторения: DAILY, WEEKLY, MONTHLY"
+    )
+    private String recurrenceRule;
+
+    private UUID parentTaskId;
+
+    public String getTitle() {
+        return title;
+    }
+
+    public void setTitle(String title) {
+        this.title = title;
+    }
+
+    public String getDescription() {
+        return description;
+    }
+
+    public void setDescription(String description) {
+        this.description = description;
+    }
+
+    public TaskPriority getPriority() {
+        return priority;
+    }
+
+    public void setPriority(TaskPriority priority) {
+        this.priority = priority;
+    }
+
+    public boolean isImportant() {
+        return important;
+    }
+
+    public void setImportant(boolean important) {
+        this.important = important;
+    }
+
+    public boolean isUrgent() {
+        return urgent;
+    }
+
+    public void setUrgent(boolean urgent) {
+        this.urgent = urgent;
+    }
+
+    public OffsetDateTime getDueAt() {
+        return dueAt;
+    }
+
+    public void setDueAt(OffsetDateTime dueAt) {
+        this.dueAt = dueAt;
+    }
+
+    public Integer getEstimatedDurationMinutes() {
+        return estimatedDurationMinutes;
+    }
+
+    public void setEstimatedDurationMinutes(Integer estimatedDurationMinutes) {
+        this.estimatedDurationMinutes = estimatedDurationMinutes;
+    }
+
+    public String getRecurrenceRule() {
+        return recurrenceRule;
+    }
+
+    public void setRecurrenceRule(String recurrenceRule) {
+        this.recurrenceRule = recurrenceRule;
+    }
+
+    public UUID getParentTaskId() {
+        return parentTaskId;
+    }
+
+    public void setParentTaskId(UUID parentTaskId) {
+        this.parentTaskId = parentTaskId;
+    }
+}
+package com.tempapp.dto;
+
+import com.tempapp.enums.TaskPriority;
+import com.tempapp.enums.TaskStatus;
+
+import java.time.OffsetDateTime;
+import java.util.UUID;
+
+public class TaskResponse {
+
+    private UUID id;
+    private UUID parentTaskId;
+    private String title;
+    private String description;
+    private TaskStatus status;
+    private TaskPriority priority;
+    private boolean important;
+    private boolean urgent;
+    private OffsetDateTime dueAt;
+    private Integer estimatedDurationMinutes;
+    private String recurrenceRule;
+    private OffsetDateTime completedAt;
+    private OffsetDateTime createdAt;
+    private OffsetDateTime updatedAt;
+    private UUID recurrenceGroupId;
+
+    public UUID getId() {
+        return id;
+    }
+
+    public void setId(UUID id) {
+        this.id = id;
+    }
+
+    public UUID getParentTaskId() {
+        return parentTaskId;
+    }
+
+    public void setParentTaskId(UUID parentTaskId) {
+        this.parentTaskId = parentTaskId;
+    }
+
+    public String getTitle() {
+        return title;
+    }
+
+    public void setTitle(String title) {
+        this.title = title;
+    }
+
+    public String getDescription() {
+        return description;
+    }
+
+    public void setDescription(String description) {
+        this.description = description;
+    }
+
+    public TaskStatus getStatus() {
+        return status;
+    }
+
+    public void setStatus(TaskStatus status) {
+        this.status = status;
+    }
+
+    public TaskPriority getPriority() {
+        return priority;
+    }
+
+    public void setPriority(TaskPriority priority) {
+        this.priority = priority;
+    }
+
+    public boolean isImportant() {
+        return important;
+    }
+
+    public void setImportant(boolean important) {
+        this.important = important;
+    }
+
+    public boolean isUrgent() {
+        return urgent;
+    }
+
+    public void setUrgent(boolean urgent) {
+        this.urgent = urgent;
+    }
+
+    public OffsetDateTime getDueAt() {
+        return dueAt;
+    }
+
+    public void setDueAt(OffsetDateTime dueAt) {
+        this.dueAt = dueAt;
+    }
+
+    public Integer getEstimatedDurationMinutes() {
+        return estimatedDurationMinutes;
+    }
+
+    public void setEstimatedDurationMinutes(Integer estimatedDurationMinutes) {
+        this.estimatedDurationMinutes = estimatedDurationMinutes;
+    }
+
+    public String getRecurrenceRule() {
+        return recurrenceRule;
+    }
+
+    public void setRecurrenceRule(String recurrenceRule) {
+        this.recurrenceRule = recurrenceRule;
+    }
+
+    public OffsetDateTime getCompletedAt() {
+        return completedAt;
+    }
+
+    public void setCompletedAt(OffsetDateTime completedAt) {
+        this.completedAt = completedAt;
+    }
+
+    public OffsetDateTime getCreatedAt() {
+        return createdAt;
+    }
+
+    public void setCreatedAt(OffsetDateTime createdAt) {
+        this.createdAt = createdAt;
+    }
+
+    public OffsetDateTime getUpdatedAt() {
+        return updatedAt;
+    }
+
+    public void setUpdatedAt(OffsetDateTime updatedAt) {
+        this.updatedAt = updatedAt;
+    }
+
+    public UUID getRecurrenceGroupId() {
+        return recurrenceGroupId;
+    }
+
+    public void setRecurrenceGroupId(UUID recurrenceGroupId) {
+        this.recurrenceGroupId = recurrenceGroupId;
+    }
+}
+package com.tempapp.dto;
+
+import com.tempapp.enums.TaskPriority;
+import com.tempapp.enums.TaskStatus;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Positive;
+import jakarta.validation.constraints.Size;
+import jakarta.validation.constraints.Pattern;
+
+import java.time.OffsetDateTime;
+
+public class TaskUpdateRequest {
+
+    @NotBlank(message = "Название задачи обязательно")
+    @Size(max = 255, message = "Название задачи не должно превышать 255 символов")
+    private String title;
+
+    private String description;
+
+    private TaskStatus status;
+
+    private TaskPriority priority;
+
+    private boolean important;
+
+    private boolean urgent;
+
+    private OffsetDateTime dueAt;
+
+    @Positive(message = "Продолжительность должна быть положительным числом")
+    private Integer estimatedDurationMinutes;
+
+    @Pattern(
+            regexp = "DAILY|WEEKLY|MONTHLY",
+            flags = Pattern.Flag.CASE_INSENSITIVE,
+            message = "Допустимые правила повторения: DAILY, WEEKLY, MONTHLY"
+    )
+    private String recurrenceRule;
+
+    public String getTitle() {
+        return title;
+    }
+
+    public void setTitle(String title) {
+        this.title = title;
+    }
+
+    public String getDescription() {
+        return description;
+    }
+
+    public void setDescription(String description) {
+        this.description = description;
+    }
+
+    public TaskStatus getStatus() {
+        return status;
+    }
+
+    public void setStatus(TaskStatus status) {
+        this.status = status;
+    }
+
+    public TaskPriority getPriority() {
+        return priority;
+    }
+
+    public void setPriority(TaskPriority priority) {
+        this.priority = priority;
+    }
+
+    public boolean isImportant() {
+        return important;
+    }
+
+    public void setImportant(boolean important) {
+        this.important = important;
+    }
+
+    public boolean isUrgent() {
+        return urgent;
+    }
+
+    public void setUrgent(boolean urgent) {
+        this.urgent = urgent;
+    }
+
+    public OffsetDateTime getDueAt() {
+        return dueAt;
+    }
+
+    public void setDueAt(OffsetDateTime dueAt) {
+        this.dueAt = dueAt;
+    }
+
+    public Integer getEstimatedDurationMinutes() {
+        return estimatedDurationMinutes;
+    }
+
+    public void setEstimatedDurationMinutes(Integer estimatedDurationMinutes) {
+        this.estimatedDurationMinutes = estimatedDurationMinutes;
+    }
+
+    public String getRecurrenceRule() {
+        return recurrenceRule;
+    }
+
+    public void setRecurrenceRule(String recurrenceRule) {
+        this.recurrenceRule = recurrenceRule;
+    }
+}
+package com.tempapp.dto;
+
+import java.time.OffsetDateTime;
+
+public class TelegramAccountResponse {
+
+    private boolean linked;
+    private String username;
+    private OffsetDateTime linkedAt;
+
+    public TelegramAccountResponse() {
+    }
+
+    public TelegramAccountResponse(
+            boolean linked,
+            String username,
+            OffsetDateTime linkedAt
+    ) {
+        this.linked = linked;
+        this.username = username;
+        this.linkedAt = linkedAt;
+    }
+
+    public boolean isLinked() {
+        return linked;
+    }
+
+    public void setLinked(boolean linked) {
+        this.linked = linked;
+    }
+
+    public String getUsername() {
+        return username;
+    }
+
+    public void setUsername(String username) {
+        this.username = username;
+    }
+
+    public OffsetDateTime getLinkedAt() {
+        return linkedAt;
+    }
+
+    public void setLinkedAt(OffsetDateTime linkedAt) {
+        this.linkedAt = linkedAt;
+    }
+}
+
+package com.tempapp.dto;
+
+import java.time.OffsetDateTime;
+
+public class TelegramLinkResponse {
+
+    private String link;
+    private OffsetDateTime expiresAt;
+
+    public TelegramLinkResponse() {
+    }
+
+    public TelegramLinkResponse(String link, OffsetDateTime expiresAt) {
+        this.link = link;
+        this.expiresAt = expiresAt;
+    }
+
+    public String getLink() {
+        return link;
+    }
+
+    public void setLink(String link) {
+        this.link = link;
+    }
+
+    public OffsetDateTime getExpiresAt() {
+        return expiresAt;
+    }
+
+    public void setExpiresAt(OffsetDateTime expiresAt) {
+        this.expiresAt = expiresAt;
+    }
+}
+package com.tempapp.dto;
+
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
+
+public class UserCreateRequest {
+
+    @NotBlank(message = "Email не должен быть пустым")
+    @Email(message = "Некорректный формат email")
+    @Size(max = 255, message = "Email слишком длинный")
+    private String email;
+
+    @NotBlank(message = "Пароль не должен быть пустым")
+    @Size(min = 8, max = 72,
+            message = "Пароль должен содержать от 8 до 72 символов")
+    private String password;
+
+    @NotBlank(message = "Имя не должно быть пустым")
+    @Size(max = 100, message = "Имя слишком длинное")
+    private String displayName;
+
+    @Size(max = 60, message = "Часовой пояс слишком длинный")
+    private String timezone;
+
+    public UserCreateRequest() {
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
+    }
+
+    public String getPassword() {
+        return password;
+    }
+
+    public void setPassword(String password) {
+        this.password = password;
+    }
+
+    public String getDisplayName() {
+        return displayName;
+    }
+
+    public void setDisplayName(String displayName) {
+        this.displayName = displayName;
+    }
+
+    public String getTimezone() {
+        return timezone;
+    }
+
+    public void setTimezone(String timezone) {
+        this.timezone = timezone;
+    }
+}
+package com.tempapp.dto;
+
+import java.time.OffsetDateTime;
+import java.util.UUID;
+
+public class UserResponse {
+
+    private UUID id;
+    private String email;
+    private String displayName;
+    private String timezone;
+    private OffsetDateTime createdAt;
+
+    public UserResponse() {
+    }
+
+    public UUID getId() {
+        return id;
+    }
+
+    public void setId(UUID id) {
+        this.id = id;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
+    }
+
+    public String getDisplayName() {
+        return displayName;
+    }
+
+    public void setDisplayName(String displayName) {
+        this.displayName = displayName;
+    }
+
+    public String getTimezone() {
+        return timezone;
+    }
+
+    public void setTimezone(String timezone) {
+        this.timezone = timezone;
+    }
+
+    public OffsetDateTime getCreatedAt() {
+        return createdAt;
+    }
+
+    public void setCreatedAt(OffsetDateTime createdAt) {
+        this.createdAt = createdAt;
+    }
+}

@@ -1,0 +1,1 @@
+export const TASK_DRAG_TYPE = 'text/x-tempapp-task-id'

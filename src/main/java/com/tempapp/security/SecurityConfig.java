@@ -58,6 +58,7 @@ public class SecurityConfig {
                                 "/api/system/db",
                                 "/actuator/health"
                         ).permitAll()
+                        .requestMatchers("/error").permitAll()
                         .anyRequest().authenticated()
                 )
 
